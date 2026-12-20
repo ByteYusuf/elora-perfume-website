@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishlist — ÉLORA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- Unified Navbar + Left Offcanvas Drawer -->
+    <nav class="navbar navbar-expand-lg fixed-top elora-nav">
+        <div class="container">
+            <a class="navbar-brand elora-logo" href="index.html">
+                ÉLORA <span class="logo-dot">.</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <button class="theme-toggle-btn" id="themeToggle" title="Switch Dark / Gold Mode">
+                    <i class="bi bi-sun-fill"></i>
+                    <span class="theme-label">Gold</span>
+                </button>
+                <button class="navbar-toggler elora-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#eloraNav" aria-controls="eloraNav" aria-label="Toggle navigation">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <div class="offcanvas offcanvas-start elora-offcanvas order-lg-2" tabindex="-1" id="eloraNav"
+                aria-labelledby="eloraNavLabel">
+                <div class="offcanvas-header d-lg-none">
+                    <h5 class="offcanvas-title elora-logo mb-0" id="eloraNavLabel">
+                        ÉLORA <span class="logo-dot">.</span>
+                    </h5>
+                    <button type="button" class="btn-close-elora" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="offcanvas-body d-flex flex-column flex-lg-row align-items-lg-center h-100">
+                    <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0 gap-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#shop">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="wishlist.html">Wishlist</a></li>
+                        <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link d-inline-flex align-items-center gap-2" href="cart.html">
+                                <span>Cart</span>
+                                <span class="cart-badge position-static" id="cartCountMobile">0</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div
+                        class="mt-auto mt-lg-0 pt-3 pt-lg-0 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 elora-drawer-footer">
+                        <a href="cart.html" class="nav-icon-btn position-relative d-none d-lg-inline-block"
+                            title="Cart">
+                            <i class="bi bi-bag"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                        <span class="user-greeting d-none d-xl-inline" id="userGreeting">Guest</span>
+                        <a href="login.html" class="btn-elora-outline btn-sm text-center w-100 w-lg-auto"
+                            id="authActionBtn">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Wishlist Content -->
+    <main class="container" style="padding-top: 110px; padding-bottom: 80px; min-height: 78vh;">
+        <div
+            class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
+            <div>
+                <span class="eyebrow">Curated Favorites</span>
+                <h1 class="section-title mb-0 mt-1">Your Wishlist</h1>
+            </div>
+            <a href="index.html#shop" class="btn-elora-outline">Continue Shopping</a>
+        </div>
+
+        <!-- Wishlist Grid -->
+        <div class="row g-4" id="wishlistGrid"></div>
+
+        <!-- Empty State -->
+        <div class="text-center py-5 d-none" id="wishlistEmpty">
+            <i class="bi bi-heart display-4 mb-3 d-block" style="color: var(--accent);"></i>
+            <h3 class="mb-2">Your wishlist is empty</h3>
+            <p class="text-muted-elora mb-4">Save your favorite fragrances to revisit or add to your bag anytime.</p>
+            <a href="index.html#shop" class="btn-elora-primary">Explore Fragrances</a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("wishlistGrid");
+            const emptyState = document.getElementById("wishlistEmpty");
+
+            function renderWishlistPage() {
+                // Adjust key/function names if your js/wishlist.js or js/products.js differs
+                const ids = typeof getWishlist === "function"
+                    ? getWishlist()
+                    : JSON.parse(localStorage.getItem("elora_wishlist") || "[]");
+
+                const allProducts = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
+                const savedItems = allProducts.filter((p) => ids.includes(p.id));
+
+                if (!savedItems.length) {
+                    grid.innerHTML = "";
+                    emptyState.classList.remove("d-none");
+                    return;
+                }
+
+                emptyState.classList.add("d-none");
+                grid.innerHTML = savedItems.map((product) => {
+                    const usd = Number(product.price || 0);
+                    const ngn = (usd * 1550).toLocaleString("en-NG");
+
+                    return `
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card h-100 border-0" style="background: var(--bg-card); border: 1px solid var(--border-color) !important;">
+                                <a href="product.html?id=${product.id}" class="d-block overflow-hidden">
+                                    <img src="${product.image}" alt="${product.name}" class="w-100" style="height: 280px; object-fit: cover;" />
+                                </a>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <span class="eyebrow small">${product.brand || "ÉLORA"}</span>
+                                    <h5 class="mt-1 mb-1" style="font-family: 'Cormorant Garamond', serif; color: var(--text-primary);">${product.name}</h5>
+                                    <p class="mb-3" style="color: var(--accent); font-weight: 600;">
+                                        $${usd} <span class="text-muted-elora fw-normal small">/ ₦${ngn}</span>
+                                    </p>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <button class="btn-elora-primary flex-grow-1 btn-sm move-to-bag-btn" data-id="${product.id}">
+                                            Add to Bag
+                                        </button>
+                                        <button class="btn-elora-outline btn-sm remove-wish-btn" data-id="${product.id}" title="Remove">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                // Add to Bag handler
+                grid.querySelectorAll(".move-to-bag-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.dataset.id;
+                        if (typeof addToCart === "function") addToCart(id, 1);
+                        btn.textContent = "Added ✓";
+                        setTimeout(() => (btn.textContent = "Add to Bag"), 1200);
+                    });
+                });
+
+                // Remove from Wishlist handler
+                grid.querySelectorAll(".remove-wish-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.dataset.id;
+                        if (typeof toggleWishlist === "function") {
+                            toggleWishlist(id);
+                        } else {
+                            const updated = ids.filter((item) => item !== id);
+                            localStorage.setItem("elora_wishlist", JSON.stringify(updated));
+                        }
+                        renderWishlistPage();
+                    });
+                });
+            }
+
+            renderWishlistPage();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders — ÉLORA</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0c'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23d4af37' stroke-width='2.5'/><text x='32' y='44' font-family='Georgia, serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23d4af37'>É</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top elora-nav">
+        <div class="container">
+            <a class="navbar-brand elora-logo" href="index.html">
+                ÉLORA <span class="logo-dot">.</span>
+            </a>
+
+            <!-- Always visible right side: Theme Toggle + Mobile Menu Button -->
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <button class="theme-toggle-btn" id="themeToggle" title="Switch Dark / Gold Mode">
+                    <i class="bi bi-sun-fill"></i>
+                    <span class="theme-label">Gold</span>
+                </button>
+                <button class="navbar-toggler elora-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#eloraNav" aria-controls="eloraNav" aria-label="Toggle navigation">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Slide-in Sidebar from the Left (Desktop stays horizontal) -->
+            <div class="offcanvas offcanvas-start elora-offcanvas order-lg-2" tabindex="-1" id="eloraNav"
+                aria-labelledby="eloraNavLabel">
+                <div class="offcanvas-header d-lg-none">
+                    <h5 class="offcanvas-title elora-logo mb-0" id="eloraNavLabel">
+                        ÉLORA <span class="logo-dot">.</span>
+                    </h5>
+                    <button type="button" class="btn-close-elora" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <div class="offcanvas-body d-flex flex-column flex-lg-row align-items-lg-center h-100">
+                    <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0 gap-lg-3">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#collections">Collections</a></li>
+                        <li class="nav-item"><a class="nav-link" href="wishlist.html">Wishlist</a></li>
+                        <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    </ul>
+
+
+                    <div
+                        class="mt-auto mt-lg-0 pt-3 pt-lg-0 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3 elora-drawer-footer">
+                        <a href="cart.html" class="nav-icon-btn position-relative d-none d-lg-inline-block"
+                            title="Cart">
+                            <i class="bi bi-bag"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                        <span class="user-greeting d-none d-xl-inline" id="userGreeting">Guest</span>
+                        <a href="login.html" class="btn-elora-outline btn-sm text-center w-100 w-lg-auto"
+                            id="authActionBtn">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Orders History -->
+    <main class="container py-5" style="margin-top: 90px; min-height: 75vh;">
+        <div class="mb-4">
+            <span class="eyebrow">Account</span>
+            <h1 class="section-title mt-1">Order History</h1>
+        </div>
+
+        <div id="emptyOrders" class="text-center py-5 d-none">
+            <i class="bi bi-box-seam" style="font-size: 3rem; color: var(--accent);"></i>
+            <h3 class="mt-3">No orders yet</h3>
+            <p class="text-muted-elora">When you place an order, it will appear here.</p>
+            <a href="index.html#shop" class="btn-elora-primary mt-2">Explore Fragrances</a>
+        </div>
+
+        <div id="ordersList" class="d-flex flex-column gap-4"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+
+</html>
