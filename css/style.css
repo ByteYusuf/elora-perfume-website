@@ -605,6 +605,48 @@ h5,
   color: var(--accent);
 }
 
+/* Fix filter-pill bar causing horizontal overflow on mobile & tablet */
+.filter-pills,
+.shop-filters,
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.filter-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Lock page width so nothing can push sideways */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+
+/* Targets the exact wrapper holding your filter pills automatically */
+div:has(> .filter-pill) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Hard-stop horizontal scroll on mobile & tablet */
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
 
 
 /* On desktop, reset offcanvas so it behaves like a normal navbar */
