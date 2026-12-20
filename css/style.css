@@ -31,7 +31,7 @@
 
 * {
   box-sizing: border-box;
-  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+ 
 }
 
 body {
@@ -646,6 +646,8 @@ body {
   max-width: 100% !important;
   width: 100% !important;
 }
+
+
 
 
 
