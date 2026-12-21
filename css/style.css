@@ -545,6 +545,36 @@ h5,
   border-right: 1px solid var(--border-color);
   max-width: 280px;
 }
+/* Keep navbar and its cart badge below the drawer overlay */
+.navbar,
+header {
+  z-index: 1030 !important;
+}
+
+.navbar .badge,
+.cart-badge {
+  z-index: 1031 !important;
+}
+
+/* Keep the dark backdrop above the navbar */
+.offcanvas-backdrop {
+  z-index: 1050 !important;
+}
+
+/* Keep the slide-in drawer on top of everything */
+.offcanvas {
+  z-index: 1060 !important;
+}
+/* Instantly hide the navbar cart badge while the mobile drawer is open */
+body:has(.offcanvas.show) .navbar .badge,
+body:has(.offcanvas.show) .cart-badge,
+body:has(.offcanvas.showing) .navbar .badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
 
 .elora-offcanvas .offcanvas-header {
   border-bottom: 1px solid var(--border-color);
