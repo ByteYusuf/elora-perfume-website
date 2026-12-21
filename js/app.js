@@ -8,7 +8,8 @@ const searchToggle = document.getElementById("searchToggle");
 let activeCategory = "All";
 
 function getFilteredProducts() {
-  const query = (searchInput?.value || "").trim().toLowerCase();
+  const clean = (str) => (str || "").toLowerCase().replace(/-/g, " ");
+  const query = clean((searchInput?.value || "").trim());
   const gender = genderFilter?.dataset.value || "All";
   const sort = sortSelect?.dataset.value || "default";
 
@@ -17,9 +18,10 @@ function getFilteredProducts() {
     const matchesGender = gender === "All" || p.gender === gender;
     const matchesSearch =
       !query ||
-      p.name.toLowerCase().includes(query) ||
-      p.brand.toLowerCase().includes(query) ||
-      p.notes.toLowerCase().includes(query);
+      clean(p.name).includes(query) ||
+      clean(p.brand).includes(query) ||
+      clean(p.category).includes(query) ||
+      clean(p.notes).includes(query);
     return matchesCategory && matchesGender && matchesSearch;
   });
 
@@ -28,6 +30,7 @@ function getFilteredProducts() {
 
   return list;
 }
+
 
 function renderProducts(list) {
   if (!productGrid) return;
