@@ -633,11 +633,12 @@ body {
 div:has(> .filter-pill) {
   display: flex !important;
   flex-wrap: wrap !important;
-  justify-content: center;
-  gap: 8px;
-  max-width: 100% !important;
+  justify-content: flex-start !important; /* change to center if you prefer */
+  gap: 8px !important;
   width: 100% !important;
+  max-width: 100% !important;
 }
+
 
 /* Hard-stop horizontal scroll on mobile & tablet */
 html,
