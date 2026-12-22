@@ -140,3 +140,30 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+// Active navigation link highlighting (runs on every page)
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const navLinks = document.querySelectorAll("#eloraNav .nav-link");
+
+  navLinks.forEach((link) => {
+    const href = (link.getAttribute("href") || "").trim();
+    if (!href) return;
+
+    // Match exact page (e.g. wishlist.html, orders.html, index.html)
+    const isMatch =
+      href === currentPage ||
+      (currentPage === "index.html" && href === "index.html") ||
+      (window.location.hash && href.endsWith(window.location.hash));
+
+    link.classList.toggle("active", isMatch);
+  });
+});
+document.querySelectorAll("#eloraNav .nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    document
+      .querySelectorAll("#eloraNav .nav-link")
+      .forEach((l) => l.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+    

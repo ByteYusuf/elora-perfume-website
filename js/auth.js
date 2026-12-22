@@ -68,14 +68,21 @@ function protectAndHydrateNav() {
   }
 
   if (user && authBtn) {
-    authBtn.textContent = "Logout";
+    const firstName = user.fullName ? user.fullName.trim().split(" ")[0] : "Account";
+    authBtn.innerHTML = `<i class="bi bi-person-circle"></i> <span>${firstName}</span> <i class="bi bi-box-arrow-right ms-1"></i>`;
     authBtn.setAttribute("href", "#");
     authBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      localStorage.removeItem(CURRENT_USER_KEY);
-      window.location.href = "login.html";
+      const modal = new bootstrap.Modal(document.getElementById("logoutConfirmModal"));
+      modal.show();
     });
   }
+
+  document.getElementById("confirmLogoutBtn")?.addEventListener("click", () => {
+    localStorage.removeItem(CURRENT_USER_KEY);
+    window.location.href = "login.html";
+  });
+
 }
 
 // ===== 2. Password Visibility Toggle =====
@@ -119,9 +126,15 @@ function initSignupForm() {
       return showAlert(alertBox, "Please enter a valid email address.");
     }
 
-    if (password.length < 6) {
-      return showAlert(alertBox, "Password must be at least 6 characters long.");
-    }
+   const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+if (!strongPasswordRegex.test(password)) {
+  return showAlert(
+    alertBox,
+    "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, and a number."
+  );
+}
+
 
     if (password !== confirmPassword) {
       return showAlert(alertBox, "Passwords do not match.");

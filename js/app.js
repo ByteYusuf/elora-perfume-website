@@ -31,6 +31,11 @@ function getFilteredProducts() {
   return list;
 }
 
+const ITEMS_PER_PAGE = 10;
+let visibleCount = ITEMS_PER_PAGE;
+
+const loadMoreWrap = document.getElementById("loadMoreWrap");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
 
 function renderProducts(list) {
   if (!productGrid) return;
@@ -42,10 +47,13 @@ function renderProducts(list) {
         <h4 class="mt-3">No fragrances match your filters</h4>
         <p class="text-muted-elora">Try adjusting your search or selecting another category.</p>
       </div>`;
+    if (loadMoreWrap) loadMoreWrap.style.display = "none";
     return;
   }
 
-  productGrid.innerHTML = list
+  const sliced = list.slice(0, visibleCount);
+
+  productGrid.innerHTML = sliced
     .map((p) => {
       const saved = typeof isWishlisted === "function" && isWishlisted(p.id);
       return `
@@ -63,7 +71,6 @@ function renderProducts(list) {
             <p class="text-muted-elora small mb-3">${p.brand} · ${p.size}</p>
             <div class="d-flex justify-content-between align-items-center">
               <span class="price-tag">${formatPrice(p.price)}</span>
-
               <div class="d-flex gap-2">
                 <a href="product.html?id=${p.id}" class="btn-elora-outline btn-sm py-1 px-2">View</a>
                 <button class="btn-elora-primary btn-sm py-1 px-3" onclick="addToCart('${p.id}', 1)">Add</button>
@@ -74,11 +81,22 @@ function renderProducts(list) {
       </div>`;
     })
     .join("");
+
+  // Show or hide the See More button
+  if (loadMoreWrap) {
+    loadMoreWrap.style.display = list.length > visibleCount ? "block" : "none";
+  }
 }
 
-function refreshCatalog() {
+function refreshCatalog(resetLimit = false) {
+  if (resetLimit) visibleCount = ITEMS_PER_PAGE;
   renderProducts(getFilteredProducts());
 }
+
+loadMoreBtn?.addEventListener("click", () => {
+  visibleCount += ITEMS_PER_PAGE;
+  renderProducts(getFilteredProducts());
+});
 
 function initFilterDropdowns() {
   const dropdowns = document.querySelectorAll(".filter-dropdown");
@@ -178,13 +196,14 @@ filterPills.forEach((pill) => {
     filterPills.forEach((b) => b.classList.remove("active"));
     pill.classList.add("active");
     activeCategory = pill.dataset.category;
-    refreshCatalog();
+    refreshCatalog(true);
   });
 });
 
-searchInput?.addEventListener("input", refreshCatalog);
-genderFilter?.addEventListener("change", refreshCatalog);
-sortSelect?.addEventListener("change", refreshCatalog);
+searchInput?.addEventListener("input", () => refreshCatalog(true));
+genderFilter?.addEventListener("change", () => refreshCatalog(true));
+sortSelect?.addEventListener("change", () => refreshCatalog(true));
+
 searchToggle?.addEventListener("click", () => {
   document.getElementById("shop")?.scrollIntoView({ behavior: "smooth", block: "start" });
   window.setTimeout(() => searchInput?.focus(), 350);
@@ -215,3 +234,31 @@ document.querySelectorAll('#eloraNav .nav-link').forEach((link) => {
     }
   });
 });
+// Active navigation link highlighting (runs on every page)
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const navLinks = document.querySelectorAll("#eloraNav .nav-link");
+
+  navLinks.forEach((link) => {
+    const href = (link.getAttribute("href") || "").trim();
+    if (!href) return;
+
+    // Match exact page (e.g. wishlist.html, orders.html, index.html)
+    const isMatch =
+      href === currentPage ||
+      (currentPage === "index.html" && href === "index.html") ||
+      (window.location.hash && href.endsWith(window.location.hash));
+
+    link.classList.toggle("active", isMatch);
+  });
+});
+document.querySelectorAll("#eloraNav .nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    document
+      .querySelectorAll("#eloraNav .nav-link")
+      .forEach((l) => l.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+                                    

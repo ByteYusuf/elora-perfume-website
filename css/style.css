@@ -678,8 +678,31 @@ body {
   width: 100% !important;
 }
 
+/* #cartCount {
+  top: 4px !important;
+  right: -6px !important;
+  left: auto !important;
+  transform: none !important;
+  font-size: 0.65rem;
+  padding: 2px 5px;
+} */
 
 
+
+
+/* Push the X close button to the far right ONLY on mobile/tablet */
+@media (max-width: 991.98px) {
+  .elora-offcanvas .offcanvas-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .elora-offcanvas .btn-close-elora {
+    margin-left: auto !important;
+  }
+}
 
 
 /* On desktop, reset offcanvas so it behaves like a normal navbar */
