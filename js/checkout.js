@@ -81,89 +81,68 @@ document.addEventListener("DOMContentLoaded", () => {
   checkoutForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const orderId = "ELR-" + Date.now().toString().slice(-6);
-    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+    const placeOrderBtn = checkoutForm.querySelector('button[type="submit"]');
+    setButtonLoading(placeOrderBtn, true, "Processing order...");
 
-    const orderItems = cart
-      .map((item) => {
-        const product = catalog.find((p) => String(p.id) === String(item.id));
-        if (!product) return null;
-        return {
-          id: product.id,
-          name: product.name,
-          brand: product.brand,
-          image: product.image,
-          price: product.price,
-          qty: item.qty,
-        };
-      })
-      .filter(Boolean);
+    setTimeout(() => {
+      const orderId = "ELR-" + Date.now().toString().slice(-6);
+      const paymentMethod =
+        document.querySelector('input[name="paymentMethod"]:checked')?.value || "Card";
 
-    const newOrder = {
-      id: orderId,
-      date: new Date().toLocaleDateString("en-NG", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }),
-      status: "Processing",
-      paymentMethod,
-      shipping: {
-        name: document.getElementById("shipName").value.trim(),
-        phone: document.getElementById("shipPhone").value.trim(),
-        address: document.getElementById("shipAddress").value.trim(),
-        city: document.getElementById("shipCity").value.trim(),
-        state: document.getElementById("shipState").value.trim(),
-      },
-      items: orderItems,
-      subtotal,
-      shippingFee: SHIPPING_USD,
-      total: grandTotal,
-    };
+      const orderItems = cart
+        .map((item) => {
+          const product = catalog.find((p) => String(p.id) === String(item.id));
+          if (!product) return null;
+          return {
+            id: product.id,
+            name: product.name,
+            brand: product.brand,
+            image: product.image,
+            price: product.price,
+            qty: item.qty,
+          };
+        })
+        .filter(Boolean);
 
-    const existingOrders = JSON.parse(localStorage.getItem(getOrdersStorageKey()) || "[]");
-    existingOrders.unshift(newOrder);
-    localStorage.setItem(getOrdersStorageKey(), JSON.stringify(existingOrders));
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleDateString("en-NG", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }),
+        status: "Processing",
+        paymentMethod,
+        shipping: {
+          name: document.getElementById("shipName").value.trim(),
+          phone: document.getElementById("shipPhone").value.trim(),
+          address: document.getElementById("shipAddress").value.trim(),
+          city: document.getElementById("shipCity").value.trim(),
+          state: document.getElementById("shipState").value.trim(),
+        },
+        items: orderItems,
+        subtotal,
+        shippingFee: SHIPPING_USD,
+        total: grandTotal,
+      };
 
-    // Clear active user's cart
-    if (typeof saveCart === "function") {
-      saveCart([]);
-    }
-    if (typeof updateCartBadge === "function") {
-      updateCartBadge();
-    }
+      const existingOrders = JSON.parse(localStorage.getItem(getOrdersStorageKey()) || "[]");
+      existingOrders.unshift(newOrder);
+      localStorage.setItem(getOrdersStorageKey(), JSON.stringify(existingOrders));
 
-    // Show confirmation screen
-    checkoutContainer.classList.add("d-none");
-    confirmedOrderIdEl.textContent = orderId;
-    orderConfirmation.classList.remove("d-none");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+      // Clear active user's cart
+      if (typeof saveCart === "function") {
+        saveCart([]);
+      }
+      if (typeof updateCartBadge === "function") {
+        updateCartBadge();
+      }
+
+      // Show confirmation screen
+      checkoutContainer.classList.add("d-none");
+      confirmedOrderIdEl.textContent = orderId;
+      orderConfirmation.classList.remove("d-none");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1800);
   });
 });
-// Active navigation link highlighting (runs on every page)
-document.addEventListener("DOMContentLoaded", () => {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const navLinks = document.querySelectorAll("#eloraNav .nav-link");
-
-  navLinks.forEach((link) => {
-    const href = (link.getAttribute("href") || "").trim();
-    if (!href) return;
-
-    // Match exact page (e.g. wishlist.html, orders.html, index.html)
-    const isMatch =
-      href === currentPage ||
-      (currentPage === "index.html" && href === "index.html") ||
-      (window.location.hash && href.endsWith(window.location.hash));
-
-    link.classList.toggle("active", isMatch);
-  });
-});
-document.querySelectorAll("#eloraNav .nav-link").forEach((link) => {
-  link.addEventListener("click", () => {
-    document
-      .querySelectorAll("#eloraNav .nav-link")
-      .forEach((l) => l.classList.remove("active"));
-    link.classList.add("active");
-  });
-});
-    

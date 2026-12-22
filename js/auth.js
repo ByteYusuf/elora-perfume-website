@@ -145,20 +145,27 @@ if (!strongPasswordRegex.test(password)) {
       return showAlert(alertBox, "An account with this email already exists.");
     }
 
-    users.push({
-      id: "usr_" + Date.now(),
-      fullName,
-      email,
-      password
-    });
-
-    saveUsers(users);
-    showAlert(alertBox, "Account created! Redirecting to login...", "success");
-    form.reset();
+       const submitBtn = form.querySelector('button[type="submit"]');
+    setButtonLoading(submitBtn, true, "Creating account...");
 
     setTimeout(() => {
-      window.location.href = "login.html";
-    }, 1200);
+      users.push({
+        id: "usr_" + Date.now(),
+        fullName,
+        email,
+        password
+      });
+
+      saveUsers(users);
+      setButtonLoading(submitBtn, false);
+      showAlert(alertBox, "Account created! Redirecting to login ...", "success");
+      form.reset();
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1200);
+    }, 1500);
+
   });
 }
 
@@ -179,29 +186,38 @@ function initLoginForm() {
       return showAlert(alertBox, "Please enter both your email and password.");
     }
 
-    const users = getUsers();
-    const matchedUser = users.find(
-      (u) => u.email === email && u.password === password
-    );
+      const submitBtn = form.querySelector('button[type="submit"]');
+    setButtonLoading(submitBtn, true, "Signing in...");
 
-    if (!matchedUser) {
-      return showAlert(alertBox, "Invalid email or password. Please try again.");
-    }
-
-    // Store session without exposing password in currentUser
-    localStorage.setItem(
-      CURRENT_USER_KEY,
-      JSON.stringify({
-        id: matchedUser.id,
-        fullName: matchedUser.fullName,
-        email: matchedUser.email
-      })
-    );
-
-    showAlert(alertBox, "Welcome back! Redirecting to ÉLORA...", "success");
     setTimeout(() => {
-      window.location.href = "index.html";
-    }, 900);
+      const users = getUsers();
+      const matchedUser = users.find(
+        (u) => u.email === email && u.password === password
+      );
+
+      if (!matchedUser) {
+        setButtonLoading(submitBtn, false);
+        return showAlert(alertBox, "Invalid email or password. Please try again.");
+      }
+
+           // Store session without exposing password in currentUser
+      localStorage.setItem(
+        CURRENT_USER_KEY,
+        JSON.stringify({
+          id: matchedUser.id,
+          fullName: matchedUser.fullName,
+          email: matchedUser.email
+        })
+      );
+
+      showAlert(alertBox, "Welcome back! Redirecting to ÉLORA ...", "success");
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 800);
+    }, 1200);
+
+      
+   
   });
 }
 
@@ -212,4 +228,21 @@ document.addEventListener("DOMContentLoaded", () => {
   initSignupForm();
   initLoginForm();
 });
+
+// Reusable button loading spinner helper
+function setButtonLoading(btn, isLoading, loadingText = "Please wait...") {
+  if (!btn) return;
+
+  if (isLoading) {
+    btn.dataset.originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>${loadingText}`;
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = btn.dataset.originalText || "Submit";
+  }
+}
+
+
+
 
